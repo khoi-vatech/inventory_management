@@ -148,7 +148,7 @@ class ReportController extends GetxController {
     super.onClose();
   }
 
-  void login() async {}
+  void login() {}
 
   void selectStores(List<StoreEntity>? stores) {
     selectedStores.value = stores ?? [];
@@ -681,6 +681,11 @@ class ReportController extends GetxController {
                   })
                   .toList(growable: true);
               inventories.refresh();
+              displayedInventories.value = inventories.value
+                  .skip((page.value - 1) * pageSize.value)
+                  .take(pageSize.value)
+                  .toList();
+              displayedInventories.refresh();
               return;
             }
             await context.push(
