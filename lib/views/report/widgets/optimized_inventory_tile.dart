@@ -41,16 +41,17 @@ class _OptimizedInventoryTileState extends State<OptimizedInventoryTile>
 
   final List<Map<String, String>> headers = [
     {'label': 'Mã SP', 'key': 'itemId', 'flex': '4'},
-    {'label': 'Mã CH', 'key': 'storeId', 'flex': '4'},
+    {'label': 'CH', 'key': 'storeId', 'flex': '3'},
     {'label': 'Barcode', 'key': 'barcode', 'flex': '6'},
-    {'label': 'Khu vực', 'key': 'regionId', 'flex': '4'},
+    {'label': 'K.Vực', 'key': 'regionId', 'flex': '4'},
     {'label': 'Quầy', 'key': 'shelf', 'flex': '3'},
     {'label': 'Kệ', 'key': 'rack', 'flex': '3'},
+    {'label': 'Mâm', 'key': 'tray', 'flex': '3'},
     {'label': 'Tên SP', 'key': 'itemName', 'flex': '16'},
-    {'label': 'Slg', 'key': 'quantity', 'flex': '4'},
+    {'label': 'Slg', 'key': 'quantity', 'flex': '3'},
     {'label': 'Tên NV', 'key': 'staffName', 'flex': '4'},
-    {'label': 'Thời gian kiểm', 'key': 'checkTime', 'flex': '8'},
-    {'label': 'InList', 'key': 'inList', 'flex': '4'},
+    {'label': 'Tg kiểm', 'key': 'checkTime', 'flex': '6'},
+    {'label': 'InList', 'key': 'inList', 'flex': '3'},
   ];
 
   @override
@@ -689,16 +690,17 @@ class _TableRowWidget extends StatelessWidget {
         child: Row(
           children: [
             _cell(item.itemId.toString(), 4, bold: true),
-            _cell(storeId, 4),
+            _cell(storeId, 3),
             _cell(item.barcode ?? '', 6),
             _cell(item.regionName ?? '', 4),
             _cell(item.shelf ?? '', 3),
             _cell(item.rack ?? '', 3),
+            _cell(item.tray ?? '', 3),
             _cell(item.itemName ?? '', 16),
-            _cell(item.quantity.toString(), 4),
+            _cell(item.quantity.toString(), 3),
             _cell(item.staffName ?? '', 4),
-            _cell(item.checkTime?.tohhmmssddMMyyyy ?? '', 8),
-            _cell(item.inList == 'Y' ? 'Yes' : 'No', 4),
+            _cell(item.checkTime?.tohhmmssddMMyyyy ?? '', 6),
+            _cell(item.inList == 'Y' ? 'Yes' : 'No', 3),
           ],
         ),
       ),

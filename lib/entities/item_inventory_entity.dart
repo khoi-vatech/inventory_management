@@ -10,6 +10,7 @@ class ItemInventoryEntity with _$ItemInventoryEntity {
     String? regionName,
     String? shelf,
     String? rack,
+    String? tray,
     String? itemId,
     String? itemName,
     String? barcode,

@@ -25,6 +25,7 @@ mixin _$ItemInventoryResponseDto {
   String? get khuVuc => throw _privateConstructorUsedError;
   String? get quay => throw _privateConstructorUsedError;
   String? get ke => throw _privateConstructorUsedError;
+  String? get mam => throw _privateConstructorUsedError;
   String? get maSp => throw _privateConstructorUsedError;
   String? get tenSp => throw _privateConstructorUsedError;
   String? get barcode => throw _privateConstructorUsedError;
@@ -56,6 +57,7 @@ abstract class $ItemInventoryResponseDtoCopyWith<$Res> {
       String? khuVuc,
       String? quay,
       String? ke,
+      String? mam,
       String? maSp,
       String? tenSp,
       String? barcode,
@@ -87,6 +89,7 @@ class _$ItemInventoryResponseDtoCopyWithImpl<$Res,
     Object? khuVuc = freezed,
     Object? quay = freezed,
     Object? ke = freezed,
+    Object? mam = freezed,
     Object? maSp = freezed,
     Object? tenSp = freezed,
     Object? barcode = freezed,
@@ -113,6 +116,10 @@ class _$ItemInventoryResponseDtoCopyWithImpl<$Res,
       ke: freezed == ke
           ? _value.ke
           : ke // ignore: cast_nullable_to_non_nullable
+              as String?,
+      mam: freezed == mam
+          ? _value.mam
+          : mam // ignore: cast_nullable_to_non_nullable
               as String?,
       maSp: freezed == maSp
           ? _value.maSp
@@ -168,6 +175,7 @@ abstract class _$$ItemInventoryResponseDtoImplCopyWith<$Res>
       String? khuVuc,
       String? quay,
       String? ke,
+      String? mam,
       String? maSp,
       String? tenSp,
       String? barcode,
@@ -198,6 +206,7 @@ class __$$ItemInventoryResponseDtoImplCopyWithImpl<$Res>
     Object? khuVuc = freezed,
     Object? quay = freezed,
     Object? ke = freezed,
+    Object? mam = freezed,
     Object? maSp = freezed,
     Object? tenSp = freezed,
     Object? barcode = freezed,
@@ -224,6 +233,10 @@ class __$$ItemInventoryResponseDtoImplCopyWithImpl<$Res>
       ke: freezed == ke
           ? _value.ke
           : ke // ignore: cast_nullable_to_non_nullable
+              as String?,
+      mam: freezed == mam
+          ? _value.mam
+          : mam // ignore: cast_nullable_to_non_nullable
               as String?,
       maSp: freezed == maSp
           ? _value.maSp
@@ -273,6 +286,7 @@ class _$ItemInventoryResponseDtoImpl implements _ItemInventoryResponseDto {
       this.khuVuc,
       this.quay,
       this.ke,
+      this.mam,
       this.maSp,
       this.tenSp,
       this.barcode,
@@ -295,6 +309,8 @@ class _$ItemInventoryResponseDtoImpl implements _ItemInventoryResponseDto {
   @override
   final String? ke;
   @override
+  final String? mam;
+  @override
   final String? maSp;
   @override
   final String? tenSp;
@@ -315,7 +331,7 @@ class _$ItemInventoryResponseDtoImpl implements _ItemInventoryResponseDto {
 
   @override
   String toString() {
-    return 'ItemInventoryResponseDto(stt: $stt, khuVuc: $khuVuc, quay: $quay, ke: $ke, maSp: $maSp, tenSp: $tenSp, barcode: $barcode, soLuong: $soLuong, gia: $gia, thoiGianKiem: $thoiGianKiem, maNv: $maNv, tenNv: $tenNv, inList: $inList)';
+    return 'ItemInventoryResponseDto(stt: $stt, khuVuc: $khuVuc, quay: $quay, ke: $ke, mam: $mam, maSp: $maSp, tenSp: $tenSp, barcode: $barcode, soLuong: $soLuong, gia: $gia, thoiGianKiem: $thoiGianKiem, maNv: $maNv, tenNv: $tenNv, inList: $inList)';
   }
 
   @override
@@ -327,6 +343,7 @@ class _$ItemInventoryResponseDtoImpl implements _ItemInventoryResponseDto {
             (identical(other.khuVuc, khuVuc) || other.khuVuc == khuVuc) &&
             (identical(other.quay, quay) || other.quay == quay) &&
             (identical(other.ke, ke) || other.ke == ke) &&
+            (identical(other.mam, mam) || other.mam == mam) &&
             (identical(other.maSp, maSp) || other.maSp == maSp) &&
             (identical(other.tenSp, tenSp) || other.tenSp == tenSp) &&
             (identical(other.barcode, barcode) || other.barcode == barcode) &&
@@ -341,7 +358,7 @@ class _$ItemInventoryResponseDtoImpl implements _ItemInventoryResponseDto {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, stt, khuVuc, quay, ke, maSp,
+  int get hashCode => Object.hash(runtimeType, stt, khuVuc, quay, ke, mam, maSp,
       tenSp, barcode, soLuong, gia, thoiGianKiem, maNv, tenNv, inList);
 
   /// Create a copy of ItemInventoryResponseDto
@@ -367,6 +384,7 @@ abstract class _ItemInventoryResponseDto implements ItemInventoryResponseDto {
       final String? khuVuc,
       final String? quay,
       final String? ke,
+      final String? mam,
       final String? maSp,
       final String? tenSp,
       final String? barcode,
@@ -388,6 +406,8 @@ abstract class _ItemInventoryResponseDto implements ItemInventoryResponseDto {
   String? get quay;
   @override
   String? get ke;
+  @override
+  String? get mam;
   @override
   String? get maSp;
   @override

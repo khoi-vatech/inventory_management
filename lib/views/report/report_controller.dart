@@ -355,7 +355,7 @@ class ReportController extends GetxController {
     );
     for (var item in inventory.discrepancies) {
       csvBuffer.writeln(
-        '"${inventory.storeId}",${item.productId},"${_escapeCsv(item.productName)}",${item.region},${item.quantityOpening},${item.quantityCounted},${item.quantityDifference}',
+        '"${inventory.storeId}",${item.productId},"${_escapeCsv(item.productName)}","${_escapeCsv(item.region)}",${item.quantityOpening},${item.quantityCounted},${item.quantityDifference}',
       );
     }
     final bom = utf8.encode('\uFEFF'); // Byte Order Mark

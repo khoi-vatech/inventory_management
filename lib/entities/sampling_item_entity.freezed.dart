@@ -29,6 +29,7 @@ mixin _$SamplingItemEntity {
   String? get region => throw _privateConstructorUsedError;
   String? get shelf => throw _privateConstructorUsedError;
   String? get rack => throw _privateConstructorUsedError;
+  String? get tray => throw _privateConstructorUsedError;
   bool get isLocallyAdded => throw _privateConstructorUsedError;
 
   /// Serializes this SamplingItemEntity to a JSON map.
@@ -57,6 +58,7 @@ abstract class $SamplingItemEntityCopyWith<$Res> {
       String? region,
       String? shelf,
       String? rack,
+      String? tray,
       bool isLocallyAdded});
 }
 
@@ -84,6 +86,7 @@ class _$SamplingItemEntityCopyWithImpl<$Res, $Val extends SamplingItemEntity>
     Object? region = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
     Object? isLocallyAdded = null,
   }) {
     return _then(_value.copyWith(
@@ -123,6 +126,10 @@ class _$SamplingItemEntityCopyWithImpl<$Res, $Val extends SamplingItemEntity>
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
               as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
+              as String?,
       isLocallyAdded: null == isLocallyAdded
           ? _value.isLocallyAdded
           : isLocallyAdded // ignore: cast_nullable_to_non_nullable
@@ -149,6 +156,7 @@ abstract class _$$SamplingItemEntityImplCopyWith<$Res>
       String? region,
       String? shelf,
       String? rack,
+      String? tray,
       bool isLocallyAdded});
 }
 
@@ -174,6 +182,7 @@ class __$$SamplingItemEntityImplCopyWithImpl<$Res>
     Object? region = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
     Object? isLocallyAdded = null,
   }) {
     return _then(_$SamplingItemEntityImpl(
@@ -213,6 +222,10 @@ class __$$SamplingItemEntityImplCopyWithImpl<$Res>
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
               as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
+              as String?,
       isLocallyAdded: null == isLocallyAdded
           ? _value.isLocallyAdded
           : isLocallyAdded // ignore: cast_nullable_to_non_nullable
@@ -234,6 +247,7 @@ class _$SamplingItemEntityImpl implements _SamplingItemEntity {
       this.region,
       this.shelf,
       this.rack,
+      this.tray,
       this.isLocallyAdded = true});
 
   factory _$SamplingItemEntityImpl.fromJson(Map<String, dynamic> json) =>
@@ -258,12 +272,14 @@ class _$SamplingItemEntityImpl implements _SamplingItemEntity {
   @override
   final String? rack;
   @override
+  final String? tray;
+  @override
   @JsonKey()
   final bool isLocallyAdded;
 
   @override
   String toString() {
-    return 'SamplingItemEntity(id: $id, name: $name, barcode: $barcode, quantity: $quantity, samplingQuantity: $samplingQuantity, price: $price, region: $region, shelf: $shelf, rack: $rack, isLocallyAdded: $isLocallyAdded)';
+    return 'SamplingItemEntity(id: $id, name: $name, barcode: $barcode, quantity: $quantity, samplingQuantity: $samplingQuantity, price: $price, region: $region, shelf: $shelf, rack: $rack, tray: $tray, isLocallyAdded: $isLocallyAdded)';
   }
 
   @override
@@ -282,6 +298,7 @@ class _$SamplingItemEntityImpl implements _SamplingItemEntity {
             (identical(other.region, region) || other.region == region) &&
             (identical(other.shelf, shelf) || other.shelf == shelf) &&
             (identical(other.rack, rack) || other.rack == rack) &&
+            (identical(other.tray, tray) || other.tray == tray) &&
             (identical(other.isLocallyAdded, isLocallyAdded) ||
                 other.isLocallyAdded == isLocallyAdded));
   }
@@ -289,7 +306,7 @@ class _$SamplingItemEntityImpl implements _SamplingItemEntity {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, id, name, barcode, quantity,
-      samplingQuantity, price, region, shelf, rack, isLocallyAdded);
+      samplingQuantity, price, region, shelf, rack, tray, isLocallyAdded);
 
   /// Create a copy of SamplingItemEntity
   /// with the given fields replaced by the non-null parameter values.
@@ -319,6 +336,7 @@ abstract class _SamplingItemEntity implements SamplingItemEntity {
       final String? region,
       final String? shelf,
       final String? rack,
+      final String? tray,
       final bool isLocallyAdded}) = _$SamplingItemEntityImpl;
 
   factory _SamplingItemEntity.fromJson(Map<String, dynamic> json) =
@@ -342,6 +360,8 @@ abstract class _SamplingItemEntity implements SamplingItemEntity {
   String? get shelf;
   @override
   String? get rack;
+  @override
+  String? get tray;
   @override
   bool get isLocallyAdded;
 

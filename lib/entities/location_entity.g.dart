@@ -11,6 +11,7 @@ _$LocationEntityImpl _$$LocationEntityImplFromJson(Map<String, dynamic> json) =>
       regionName: json['regionName'] as String?,
       shelf: json['shelf'] as String?,
       rack: json['rack'] as String?,
+      tray: json['tray'] as String?,
     );
 
 Map<String, dynamic> _$$LocationEntityImplToJson(
@@ -19,4 +20,5 @@ Map<String, dynamic> _$$LocationEntityImplToJson(
       'regionName': instance.regionName,
       'shelf': instance.shelf,
       'rack': instance.rack,
+      'tray': instance.tray,
     };

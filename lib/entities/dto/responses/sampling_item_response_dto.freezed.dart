@@ -31,6 +31,7 @@ mixin _$SamplingItemResponseDto {
   String? get khuVuc => throw _privateConstructorUsedError;
   String? get quay => throw _privateConstructorUsedError;
   String? get ke => throw _privateConstructorUsedError;
+  String? get mam => throw _privateConstructorUsedError;
 
   /// Serializes this SamplingItemResponseDto to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -58,7 +59,8 @@ abstract class $SamplingItemResponseDtoCopyWith<$Res> {
       double? gia,
       String? khuVuc,
       String? quay,
-      String? ke});
+      String? ke,
+      String? mam});
 }
 
 /// @nodoc
@@ -87,6 +89,7 @@ class _$SamplingItemResponseDtoCopyWithImpl<$Res,
     Object? khuVuc = freezed,
     Object? quay = freezed,
     Object? ke = freezed,
+    Object? mam = freezed,
   }) {
     return _then(_value.copyWith(
       maSp: freezed == maSp
@@ -129,6 +132,10 @@ class _$SamplingItemResponseDtoCopyWithImpl<$Res,
           ? _value.ke
           : ke // ignore: cast_nullable_to_non_nullable
               as String?,
+      mam: freezed == mam
+          ? _value.mam
+          : mam // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -152,7 +159,8 @@ abstract class _$$SamplingItemResponseDtoImplCopyWith<$Res>
       double? gia,
       String? khuVuc,
       String? quay,
-      String? ke});
+      String? ke,
+      String? mam});
 }
 
 /// @nodoc
@@ -180,6 +188,7 @@ class __$$SamplingItemResponseDtoImplCopyWithImpl<$Res>
     Object? khuVuc = freezed,
     Object? quay = freezed,
     Object? ke = freezed,
+    Object? mam = freezed,
   }) {
     return _then(_$SamplingItemResponseDtoImpl(
       maSp: freezed == maSp
@@ -222,6 +231,10 @@ class __$$SamplingItemResponseDtoImplCopyWithImpl<$Res>
           ? _value.ke
           : ke // ignore: cast_nullable_to_non_nullable
               as String?,
+      mam: freezed == mam
+          ? _value.mam
+          : mam // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -239,7 +252,8 @@ class _$SamplingItemResponseDtoImpl implements _SamplingItemResponseDto {
       this.gia,
       this.khuVuc,
       this.quay,
-      this.ke});
+      this.ke,
+      this.mam});
 
   factory _$SamplingItemResponseDtoImpl.fromJson(Map<String, dynamic> json) =>
       _$$SamplingItemResponseDtoImplFromJson(json);
@@ -264,10 +278,12 @@ class _$SamplingItemResponseDtoImpl implements _SamplingItemResponseDto {
   final String? quay;
   @override
   final String? ke;
+  @override
+  final String? mam;
 
   @override
   String toString() {
-    return 'SamplingItemResponseDto(maSp: $maSp, tenSp: $tenSp, barcode: $barcode, slgKiemKe: $slgKiemKe, slgSampling: $slgSampling, slgChenhLech: $slgChenhLech, gia: $gia, khuVuc: $khuVuc, quay: $quay, ke: $ke)';
+    return 'SamplingItemResponseDto(maSp: $maSp, tenSp: $tenSp, barcode: $barcode, slgKiemKe: $slgKiemKe, slgSampling: $slgSampling, slgChenhLech: $slgChenhLech, gia: $gia, khuVuc: $khuVuc, quay: $quay, ke: $ke, mam: $mam)';
   }
 
   @override
@@ -287,13 +303,14 @@ class _$SamplingItemResponseDtoImpl implements _SamplingItemResponseDto {
             (identical(other.gia, gia) || other.gia == gia) &&
             (identical(other.khuVuc, khuVuc) || other.khuVuc == khuVuc) &&
             (identical(other.quay, quay) || other.quay == quay) &&
-            (identical(other.ke, ke) || other.ke == ke));
+            (identical(other.ke, ke) || other.ke == ke) &&
+            (identical(other.mam, mam) || other.mam == mam));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, maSp, tenSp, barcode, slgKiemKe,
-      slgSampling, slgChenhLech, gia, khuVuc, quay, ke);
+      slgSampling, slgChenhLech, gia, khuVuc, quay, ke, mam);
 
   /// Create a copy of SamplingItemResponseDto
   /// with the given fields replaced by the non-null parameter values.
@@ -323,7 +340,8 @@ abstract class _SamplingItemResponseDto implements SamplingItemResponseDto {
       final double? gia,
       final String? khuVuc,
       final String? quay,
-      final String? ke}) = _$SamplingItemResponseDtoImpl;
+      final String? ke,
+      final String? mam}) = _$SamplingItemResponseDtoImpl;
 
   factory _SamplingItemResponseDto.fromJson(Map<String, dynamic> json) =
       _$SamplingItemResponseDtoImpl.fromJson;
@@ -348,6 +366,8 @@ abstract class _SamplingItemResponseDto implements SamplingItemResponseDto {
   String? get quay;
   @override
   String? get ke;
+  @override
+  String? get mam;
 
   /// Create a copy of SamplingItemResponseDto
   /// with the given fields replaced by the non-null parameter values.

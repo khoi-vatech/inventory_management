@@ -18,6 +18,7 @@ _$SamplingItemEntityImpl _$$SamplingItemEntityImplFromJson(
       region: json['region'] as String?,
       shelf: json['shelf'] as String?,
       rack: json['rack'] as String?,
+      tray: json['tray'] as String?,
       isLocallyAdded: json['isLocallyAdded'] as bool? ?? true,
     );
 
@@ -33,5 +34,6 @@ Map<String, dynamic> _$$SamplingItemEntityImplToJson(
       'region': instance.region,
       'shelf': instance.shelf,
       'rack': instance.rack,
+      'tray': instance.tray,
       'isLocallyAdded': instance.isLocallyAdded,
     };

@@ -14,6 +14,7 @@ class SamplingDtoToEntityMapper {
       region: dto.khuVuc,
       shelf: dto.quay,
       rack: dto.ke,
+      tray: dto.mam,
       isLocallyAdded: false,
     );
   }

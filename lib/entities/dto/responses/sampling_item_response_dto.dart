@@ -16,6 +16,7 @@ class SamplingItemResponseDto with _$SamplingItemResponseDto {
     String? khuVuc,
     String? quay,
     String? ke,
+    String? mam,
   }) = _SamplingItemResponseDto;
 
   factory SamplingItemResponseDto.fromJson(Map<String, dynamic> json) =>

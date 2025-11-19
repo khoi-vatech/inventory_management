@@ -23,6 +23,7 @@ mixin _$LocationEntity {
   String? get regionName => throw _privateConstructorUsedError;
   String? get shelf => throw _privateConstructorUsedError;
   String? get rack => throw _privateConstructorUsedError;
+  String? get tray => throw _privateConstructorUsedError;
 
   /// Serializes this LocationEntity to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,7 +41,7 @@ abstract class $LocationEntityCopyWith<$Res> {
           LocationEntity value, $Res Function(LocationEntity) then) =
       _$LocationEntityCopyWithImpl<$Res, LocationEntity>;
   @useResult
-  $Res call({String? regionName, String? shelf, String? rack});
+  $Res call({String? regionName, String? shelf, String? rack, String? tray});
 }
 
 /// @nodoc
@@ -61,6 +62,7 @@ class _$LocationEntityCopyWithImpl<$Res, $Val extends LocationEntity>
     Object? regionName = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
   }) {
     return _then(_value.copyWith(
       regionName: freezed == regionName
@@ -75,6 +77,10 @@ class _$LocationEntityCopyWithImpl<$Res, $Val extends LocationEntity>
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
               as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -87,7 +93,7 @@ abstract class _$$LocationEntityImplCopyWith<$Res>
       __$$LocationEntityImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String? regionName, String? shelf, String? rack});
+  $Res call({String? regionName, String? shelf, String? rack, String? tray});
 }
 
 /// @nodoc
@@ -106,6 +112,7 @@ class __$$LocationEntityImplCopyWithImpl<$Res>
     Object? regionName = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
   }) {
     return _then(_$LocationEntityImpl(
       regionName: freezed == regionName
@@ -120,6 +127,10 @@ class __$$LocationEntityImplCopyWithImpl<$Res>
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
               as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -127,7 +138,8 @@ class __$$LocationEntityImplCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _$LocationEntityImpl implements _LocationEntity {
-  const _$LocationEntityImpl({this.regionName, this.shelf, this.rack});
+  const _$LocationEntityImpl(
+      {this.regionName, this.shelf, this.rack, this.tray});
 
   factory _$LocationEntityImpl.fromJson(Map<String, dynamic> json) =>
       _$$LocationEntityImplFromJson(json);
@@ -138,10 +150,12 @@ class _$LocationEntityImpl implements _LocationEntity {
   final String? shelf;
   @override
   final String? rack;
+  @override
+  final String? tray;
 
   @override
   String toString() {
-    return 'LocationEntity(regionName: $regionName, shelf: $shelf, rack: $rack)';
+    return 'LocationEntity(regionName: $regionName, shelf: $shelf, rack: $rack, tray: $tray)';
   }
 
   @override
@@ -152,12 +166,13 @@ class _$LocationEntityImpl implements _LocationEntity {
             (identical(other.regionName, regionName) ||
                 other.regionName == regionName) &&
             (identical(other.shelf, shelf) || other.shelf == shelf) &&
-            (identical(other.rack, rack) || other.rack == rack));
+            (identical(other.rack, rack) || other.rack == rack) &&
+            (identical(other.tray, tray) || other.tray == tray));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, regionName, shelf, rack);
+  int get hashCode => Object.hash(runtimeType, regionName, shelf, rack, tray);
 
   /// Create a copy of LocationEntity
   /// with the given fields replaced by the non-null parameter values.
@@ -180,7 +195,8 @@ abstract class _LocationEntity implements LocationEntity {
   const factory _LocationEntity(
       {final String? regionName,
       final String? shelf,
-      final String? rack}) = _$LocationEntityImpl;
+      final String? rack,
+      final String? tray}) = _$LocationEntityImpl;
 
   factory _LocationEntity.fromJson(Map<String, dynamic> json) =
       _$LocationEntityImpl.fromJson;
@@ -191,6 +207,8 @@ abstract class _LocationEntity implements LocationEntity {
   String? get shelf;
   @override
   String? get rack;
+  @override
+  String? get tray;
 
   /// Create a copy of LocationEntity
   /// with the given fields replaced by the non-null parameter values.

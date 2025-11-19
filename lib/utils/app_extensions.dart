@@ -230,9 +230,9 @@ extension ListSamplingItemEntityX on List<SamplingItemEntity> {
     return totalAmount.toCurrency;
   }
 
-  Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>
+  Map<String, Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>>
   get toNestedMap {
-    final Map<String, Map<String, Map<String, List<SamplingItemEntity>>>> data =
+    final Map<String, Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>> data =
         {};
 
     for (var item in this) {
@@ -240,28 +240,36 @@ extension ListSamplingItemEntityX on List<SamplingItemEntity> {
       data[item.region ?? '']!.putIfAbsent(item.shelf ?? '', () => {});
       data[item.region ?? '']![item.shelf ?? '']!.putIfAbsent(
         item.rack ?? '',
-        () => [],
+        () => {},
       );
-      data[item.region ?? '']![item.shelf ?? '']![item.rack ?? '']!.add(item);
+      data[item.region ?? '']![item.shelf ?? '']![item.rack ?? '']!
+          .putIfAbsent(item.tray ?? '', () => []);
+      data[item.region ?? '']![item.shelf ?? '']![item.rack ?? '']![item.tray ?? '']!.add(item);
     }
     // Sort the nested map by keys at each level
     final sortedData =
         Map<
           String,
-          Map<String, Map<String, List<SamplingItemEntity>>>
+          Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>
         >.fromEntries(
           data.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
         );
 
     sortedData.forEach((regionKey, shelfMap) {
       final sortedShelfMap =
-          Map<String, Map<String, List<SamplingItemEntity>>>.fromEntries(
+          Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>.fromEntries(
             shelfMap.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
           );
       sortedShelfMap.forEach((shelfKey, rackMap) {
-        final sortedRackMap = Map<String, List<SamplingItemEntity>>.fromEntries(
+        final sortedRackMap = Map<String, Map<String, List<SamplingItemEntity>>>.fromEntries(
           rackMap.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
         );
+        sortedRackMap.forEach((rackKey, trayMap) {
+          final sortedTrayMap = Map<String, List<SamplingItemEntity>>.fromEntries(
+            trayMap.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
+          );
+          sortedRackMap[rackKey] = sortedTrayMap;
+        });
         sortedShelfMap[shelfKey] = sortedRackMap;
       });
       sortedData[regionKey] = sortedShelfMap;

@@ -30,6 +30,7 @@ class InventoryDtoToEntityMapper {
       regionName: dto.khuVuc,
       shelf: dto.quay,
       rack: dto.ke,
+      tray: dto.mam,
       itemId: dto.maSp,
       itemName: dto.tenSp,
       barcode: dto.barcode,

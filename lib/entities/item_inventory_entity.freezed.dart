@@ -24,6 +24,7 @@ mixin _$ItemInventoryEntity {
   String? get regionName => throw _privateConstructorUsedError;
   String? get shelf => throw _privateConstructorUsedError;
   String? get rack => throw _privateConstructorUsedError;
+  String? get tray => throw _privateConstructorUsedError;
   String? get itemId => throw _privateConstructorUsedError;
   String? get itemName => throw _privateConstructorUsedError;
   String? get barcode => throw _privateConstructorUsedError;
@@ -55,6 +56,7 @@ abstract class $ItemInventoryEntityCopyWith<$Res> {
       String? regionName,
       String? shelf,
       String? rack,
+      String? tray,
       String? itemId,
       String? itemName,
       String? barcode,
@@ -85,6 +87,7 @@ class _$ItemInventoryEntityCopyWithImpl<$Res, $Val extends ItemInventoryEntity>
     Object? regionName = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
     Object? itemId = freezed,
     Object? itemName = freezed,
     Object? barcode = freezed,
@@ -111,6 +114,10 @@ class _$ItemInventoryEntityCopyWithImpl<$Res, $Val extends ItemInventoryEntity>
       rack: freezed == rack
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
+              as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
               as String?,
       itemId: freezed == itemId
           ? _value.itemId
@@ -165,6 +172,7 @@ abstract class _$$ItemInventoryEntityImplCopyWith<$Res>
       String? regionName,
       String? shelf,
       String? rack,
+      String? tray,
       String? itemId,
       String? itemName,
       String? barcode,
@@ -193,6 +201,7 @@ class __$$ItemInventoryEntityImplCopyWithImpl<$Res>
     Object? regionName = freezed,
     Object? shelf = freezed,
     Object? rack = freezed,
+    Object? tray = freezed,
     Object? itemId = freezed,
     Object? itemName = freezed,
     Object? barcode = freezed,
@@ -219,6 +228,10 @@ class __$$ItemInventoryEntityImplCopyWithImpl<$Res>
       rack: freezed == rack
           ? _value.rack
           : rack // ignore: cast_nullable_to_non_nullable
+              as String?,
+      tray: freezed == tray
+          ? _value.tray
+          : tray // ignore: cast_nullable_to_non_nullable
               as String?,
       itemId: freezed == itemId
           ? _value.itemId
@@ -268,6 +281,7 @@ class _$ItemInventoryEntityImpl implements _ItemInventoryEntity {
       this.regionName,
       this.shelf,
       this.rack,
+      this.tray,
       this.itemId,
       this.itemName,
       this.barcode,
@@ -290,6 +304,8 @@ class _$ItemInventoryEntityImpl implements _ItemInventoryEntity {
   @override
   final String? rack;
   @override
+  final String? tray;
+  @override
   final String? itemId;
   @override
   final String? itemName;
@@ -310,7 +326,7 @@ class _$ItemInventoryEntityImpl implements _ItemInventoryEntity {
 
   @override
   String toString() {
-    return 'ItemInventoryEntity(no: $no, regionName: $regionName, shelf: $shelf, rack: $rack, itemId: $itemId, itemName: $itemName, barcode: $barcode, quantity: $quantity, price: $price, inList: $inList, checkTime: $checkTime, staffId: $staffId, staffName: $staffName)';
+    return 'ItemInventoryEntity(no: $no, regionName: $regionName, shelf: $shelf, rack: $rack, tray: $tray, itemId: $itemId, itemName: $itemName, barcode: $barcode, quantity: $quantity, price: $price, inList: $inList, checkTime: $checkTime, staffId: $staffId, staffName: $staffName)';
   }
 
   @override
@@ -323,6 +339,7 @@ class _$ItemInventoryEntityImpl implements _ItemInventoryEntity {
                 other.regionName == regionName) &&
             (identical(other.shelf, shelf) || other.shelf == shelf) &&
             (identical(other.rack, rack) || other.rack == rack) &&
+            (identical(other.tray, tray) || other.tray == tray) &&
             (identical(other.itemId, itemId) || other.itemId == itemId) &&
             (identical(other.itemName, itemName) ||
                 other.itemName == itemName) &&
@@ -346,6 +363,7 @@ class _$ItemInventoryEntityImpl implements _ItemInventoryEntity {
       regionName,
       shelf,
       rack,
+      tray,
       itemId,
       itemName,
       barcode,
@@ -379,6 +397,7 @@ abstract class _ItemInventoryEntity implements ItemInventoryEntity {
       final String? regionName,
       final String? shelf,
       final String? rack,
+      final String? tray,
       final String? itemId,
       final String? itemName,
       final String? barcode,
@@ -400,6 +419,8 @@ abstract class _ItemInventoryEntity implements ItemInventoryEntity {
   String? get shelf;
   @override
   String? get rack;
+  @override
+  String? get tray;
   @override
   String? get itemId;
   @override

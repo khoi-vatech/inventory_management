@@ -673,8 +673,8 @@ class PdfServices {
     InventoryEntity inventory,
     List<SamplingItemEntity> samplingItems,
   ) async {
-    Map<String, Map<String, Map<String, List<SamplingItemEntity>>>> data =
-        samplingItems.toNestedMap;
+    Map<String, Map<String, Map<String, Map<String, List<SamplingItemEntity>>>>>
+    data = samplingItems.toNestedMap;
     List<Widget> widgets = [
       Text('Company Name:  ', style: TextStyle(fontSize: 11)),
       Text(
@@ -846,60 +846,60 @@ class PdfServices {
                   ),
                 ),
                 SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        flex: 4,
-                        child: Text(
-                          '(Note) Use the red ballpoint pen. Mark on sheet when required',
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text('ACC'),
-                            SizedBox(height: 4),
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: PdfColors.black,
-                                  width: 1,
-                                ),
-                              ),
-                              child: Center(child: SizedBox(height: 60)),
-                            ),
-                          ],
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text('Store Person'),
-                            SizedBox(height: 4),
-                            DecoratedBox(
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: PdfColors.black,
-                                  width: 1,
-                                ),
-                              ),
-                              child: Center(child: SizedBox(height: 60)),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 8),
               ],
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      flex: 4,
+                      child: Text(
+                        '(Note) Use the red ballpoint pen. Mark on sheet when required',
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text('ACC'),
+                          SizedBox(height: 4),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: PdfColors.black,
+                                width: 1,
+                              ),
+                            ),
+                            child: Center(child: SizedBox(height: 60)),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text('Store Person'),
+                          SizedBox(height: 4),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: PdfColors.black,
+                                width: 1,
+                              ),
+                            ),
+                            child: Center(child: SizedBox(height: 60)),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 8),
               if (context.pageNumber > 1) ...[SizedBox(height: 6)],
               Table(
                 children: <TableRow>[
@@ -946,6 +946,17 @@ class PdfServices {
                         ),
                         child: Text(
                           'Shelf',
+                          style: defaultHeaderTableTextStyle,
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 4,
+                          horizontal: 2,
+                        ),
+                        child: Text(
+                          'Tray',
                           style: defaultHeaderTableTextStyle,
                           textAlign: TextAlign.center,
                         ),
@@ -1029,16 +1040,18 @@ class PdfServices {
                   2: const FlexColumnWidth(3),
                   // Shelf
                   3: const FlexColumnWidth(2.5),
+                  // Tray
+                  4: const FlexColumnWidth(2.5),
                   // SkuCode
-                  4: const FlexColumnWidth(5.5),
+                  5: const FlexColumnWidth(5.5),
                   // ItemName
-                  5: const FlexColumnWidth(14),
+                  6: const FlexColumnWidth(14),
                   // Price
-                  6: const FlexColumnWidth(3),
+                  7: const FlexColumnWidth(3),
                   // Quantity
-                  7: const FlexColumnWidth(2),
+                  8: const FlexColumnWidth(2),
                   // Sampling Quantity
-                  8: const FlexColumnWidth(4),
+                  9: const FlexColumnWidth(4),
                 },
               ),
             ],
@@ -1072,244 +1085,280 @@ class PdfServices {
   }
 
   static List<Widget> buildListSamplingItems(
-    List<SamplingItemEntity> items,
+    Map<String, List<SamplingItemEntity>> trayItems,
     Document pdf,
     bool isLastPage,
   ) {
     final defaultContentTableTextStyle = const TextStyle(fontSize: 8);
     return [
-      Table(
-        border: TableBorder(
-          horizontalInside: BorderSide(style: BorderStyle.dashed, width: 0.5),
-          bottom: BorderSide(style: BorderStyle.dashed, width: 0.5),
-          top: BorderSide(style: BorderStyle.dashed, width: 0.5),
-          left: BorderSide(style: BorderStyle.dashed, width: 0.5),
-          right: BorderSide(style: BorderStyle.dashed, width: 0.5),
-        ),
-        columnWidths: {
-          // Record
-          0: const FlexColumnWidth(2.5),
-          // Area
-          1: const FlexColumnWidth(3.5),
-          // Location
-          2: const FlexColumnWidth(3),
-          // Shelf
-          3: const FlexColumnWidth(2.5),
-          // SkuCode
-          4: const FlexColumnWidth(5.5),
-          // ItemName
-          5: const FlexColumnWidth(14),
-          // Price
-          6: const FlexColumnWidth(3),
-          // Quantity
-          7: const FlexColumnWidth(2),
-          // Sampling Quantity
-          8: const FlexColumnWidth(4),
-        },
-        children: <TableRow>[
-          ...items.asMap().entries.map(
-            (entry) => TableRow(
-              verticalAlignment: TableCellVerticalAlignment.middle,
-              children: [
-                // Record
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 4,
-                  ),
-                  child: Text(
-                    (entry.key + 1).toString(),
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.right,
-                  ),
-                ),
-                // Area
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.region ?? '',
-                    style: defaultContentTableTextStyle,
-                  ),
-                ),
-                // Location
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.shelf ?? '',
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                // Shelf
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.rack ?? '-',
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                // SkuCode
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.barcode ?? '',
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                // ItemName
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.name ?? '',
-                    style: defaultContentTableTextStyle,
-                  ),
-                ),
-                // Price
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.price?.toCurrency ?? '',
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.right,
-                  ),
-                ),
-                // Qty
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    entry.value.quantity.toString(),
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.right,
-                  ),
-                ),
-                // Sampling Qty
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 4,
-                    horizontal: 2,
-                  ),
-                  child: Text(
-                    '',
-                    style: defaultContentTableTextStyle,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ],
+      ...trayItems.values.expand(
+        (items) => [
+          Table(
+            border: TableBorder(
+              horizontalInside: BorderSide(
+                style: BorderStyle.dashed,
+                width: 0.5,
+              ),
+              bottom: BorderSide(style: BorderStyle.dashed, width: 0.5),
+              top: BorderSide(style: BorderStyle.dashed, width: 0.5),
+              left: BorderSide(style: BorderStyle.dashed, width: 0.5),
+              right: BorderSide(style: BorderStyle.dashed, width: 0.5),
             ),
+            columnWidths: {
+              // Record
+              0: const FlexColumnWidth(2.5),
+              // Area
+              1: const FlexColumnWidth(3.5),
+              // Location
+              2: const FlexColumnWidth(3),
+              // Shelf
+              3: const FlexColumnWidth(2.5),
+              // Tray
+              4: const FlexColumnWidth(2.5),
+              // SkuCode
+              5: const FlexColumnWidth(5.5),
+              // ItemName
+              6: const FlexColumnWidth(14),
+              // Price
+              7: const FlexColumnWidth(3),
+              // Quantity
+              8: const FlexColumnWidth(2),
+              // Sampling Quantity
+              9: const FlexColumnWidth(4),
+            },
+            children: <TableRow>[
+              ...items.asMap().entries.map(
+                (entry) => TableRow(
+                  verticalAlignment: TableCellVerticalAlignment.middle,
+                  children: [
+                    // Record
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 4,
+                      ),
+                      child: Text(
+                        (entry.key + 1).toString(),
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                    // Area
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.region ?? '',
+                        style: defaultContentTableTextStyle,
+                      ),
+                    ),
+                    // Location
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.shelf ?? '',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    // Shelf
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.rack ?? '-',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    // Tray
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.tray ?? '-',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    // SkuCode
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.barcode ?? '',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                    // ItemName
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.name ?? '',
+                        style: defaultContentTableTextStyle,
+                      ),
+                    ),
+                    // Price
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.price?.toCurrency ?? '',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                    // Qty
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        entry.value.quantity.toString(),
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.right,
+                      ),
+                    ),
+                    // Sampling Qty
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 4,
+                        horizontal: 2,
+                      ),
+                      child: Text(
+                        '',
+                        style: defaultContentTableTextStyle,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
 
-      Table(
-        border: TableBorder(
-          bottom: BorderSide(style: BorderStyle.solid, width: 0.5),
-          top: BorderSide(style: BorderStyle.solid, width: 0.5),
-        ),
-        columnWidths: const {
-          0: FlexColumnWidth(3),
-          1: FlexColumnWidth(1), // Amount
-          2: FlexColumnWidth(1), // Quantity
-          3: FlexColumnWidth(1), // Difference
-          4: FlexColumnWidth(1), // Records
-        },
-        children: [
-          TableRow(
-            decoration: const BoxDecoration(color: PdfColors.grey200),
+          Table(
+            border: TableBorder(
+              bottom: BorderSide(style: BorderStyle.solid, width: 0.5),
+              top: BorderSide(style: BorderStyle.solid, width: 0.5),
+            ),
+            columnWidths: const {
+              0: FlexColumnWidth(3),
+              1: FlexColumnWidth(1), // Amount
+              2: FlexColumnWidth(1), // Quantity
+              3: FlexColumnWidth(1), // Difference
+              4: FlexColumnWidth(1), // Records
+            },
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Text(
-                  '<<**ShelfTotal**>>',
-                  style: TextStyle(fontSize: 8),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Amount: ', style: TextStyle(fontSize: 8)),
-                    Text(
-                      '${items.totalAmountCurrency}',
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
-                      ),
+              TableRow(
+                decoration: const BoxDecoration(color: PdfColors.grey200),
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Quantity: ', style: TextStyle(fontSize: 8)),
-                    Text(
-                      '${items.totalQuantity?.round()}',
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Text(
+                      '<<**ShelfTotal**>>',
+                      style: TextStyle(fontSize: 8),
+                      textAlign: TextAlign.center,
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Differences: ', style: TextStyle(fontSize: 8)),
-                    Text(
-                      '_\u2006_\u2006_\u2006_\u2006_',
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
                     ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('Records: ', style: TextStyle(fontSize: 8)),
-                    Text(
-                      '${items.length}',
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Amount: ', style: TextStyle(fontSize: 8)),
+                        Text(
+                          '${items.totalAmountCurrency}',
+                          style: TextStyle(
+                            fontSize: 8,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Quantity: ', style: TextStyle(fontSize: 8)),
+                        Text(
+                          '${items.totalQuantity?.round()}',
+                          style: TextStyle(
+                            fontSize: 8,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Differences: ', style: TextStyle(fontSize: 8)),
+                        Text(
+                          '_\u2006_\u2006_\u2006_\u2006_',
+                          style: TextStyle(
+                            fontSize: 8,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 6,
+                      horizontal: 8,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Records: ', style: TextStyle(fontSize: 8)),
+                        Text(
+                          '${items.length}',
+                          style: TextStyle(
+                            fontSize: 8,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

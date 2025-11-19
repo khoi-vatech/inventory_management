@@ -10,6 +10,7 @@ class ItemInventoryResponseDto with _$ItemInventoryResponseDto {
     String? khuVuc,
     String? quay,
     String? ke,
+    String? mam,
     String? maSp,
     String? tenSp,
     String? barcode,

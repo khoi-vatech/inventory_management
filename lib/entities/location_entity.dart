@@ -9,6 +9,7 @@ class LocationEntity with _$LocationEntity {
     String? regionName,
     String? shelf,
     String? rack,
+    String? tray,
   }) = _LocationEntity;
 
   factory LocationEntity.fromJson(Map<String, dynamic> json) =>

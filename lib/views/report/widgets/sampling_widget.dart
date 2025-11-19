@@ -156,7 +156,8 @@ class _SamplingWidgetState extends State<SamplingWidget> {
               e.barcode == item.barcode &&
               e.region == item.regionName &&
               e.shelf == item.shelf &&
-              e.rack == item.rack,
+              e.rack == item.rack &&
+              e.tray == item.tray,
         );
         if (indexOfExistingItem != -1) {
           newSamplingItems[indexOfExistingItem] =
@@ -180,6 +181,7 @@ class _SamplingWidgetState extends State<SamplingWidget> {
               region: item.regionName,
               shelf: item.shelf,
               rack: item.rack,
+              tray: item.tray,
             ),
           );
         }

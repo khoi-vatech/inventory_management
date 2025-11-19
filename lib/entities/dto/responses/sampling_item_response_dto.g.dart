@@ -19,6 +19,7 @@ _$SamplingItemResponseDtoImpl _$$SamplingItemResponseDtoImplFromJson(
       khuVuc: json['khuVuc'] as String?,
       quay: json['quay'] as String?,
       ke: json['ke'] as String?,
+      mam: json['mam'] as String?,
     );
 
 Map<String, dynamic> _$$SamplingItemResponseDtoImplToJson(
@@ -34,4 +35,5 @@ Map<String, dynamic> _$$SamplingItemResponseDtoImplToJson(
       'khuVuc': instance.khuVuc,
       'quay': instance.quay,
       'ke': instance.ke,
+      'mam': instance.mam,
     };

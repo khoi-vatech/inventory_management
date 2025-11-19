@@ -15,6 +15,7 @@ class SamplingItemEntity with _$SamplingItemEntity {
     String? region,
     String? shelf,
     String? rack,
+    String? tray,
     @Default(true) bool isLocallyAdded,
   }) = _SamplingItemEntity;
 
